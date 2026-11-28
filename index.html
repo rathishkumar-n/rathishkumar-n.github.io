@@ -109,8 +109,8 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:14px max(5vw,16px)}
 .svc:hover .icb{transform:rotateY(180deg)}
 .svc h3{font-size:22px;margin-bottom:10px}
 .svc p{color:var(--mute);margin:0;transition:color .4s}
-.num{position:absolute;right:22px;top:18px;font-size:44px;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--line);transition:-webkit-text-stroke-color .4s}
-.svc:hover .num{-webkit-text-stroke-color:rgba(255,255,255,.25)}
+.num{position:absolute;right:22px;top:16px;font-size:48px;font-weight:800;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.55;transition:opacity .4s}
+.svc:hover .num{opacity:1}
 .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
 .tags span{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--navy);white-space:nowrap;transition:all .4s}
 /* navy bands */
@@ -344,11 +344,11 @@ const I=(n,st='')=>`<svg class="ic" data-lucide="${n}"${st?` style="${st}"`:''}>
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 
-const tools=[['workflow','n8n'],['code-xml','Python'],['brain-circuit','OpenAI'],['sparkles','Claude'],['bot','DeepSeek'],['phone-call','Vapi'],['radio-tower','Twilio'],['headset','3CX'],['message-circle','WhatsApp'],['filter','GoHighLevel'],['database','MySQL'],['sheet','Google Sheets'],['cloud','Cloudflare'],['ticket','Freshdesk'],['chart-column','Power BI'],['globe','Selenium']];
+const tools=[['workflow','n8n'],['code-xml','Python'],['brain-circuit','OpenAI'],['sparkles','Claude'],['bot','DeepSeek'],['phone-call','Vapi'],['radio-tower','Twilio'],['headset','3CX'],['message-circle','WhatsApp'],['filter','GoHighLevel'],['database','MySQL'],['sheet','Google Sheets'],['cloud','Cloudflare'],['ticket','Freshdesk'],['chart-column','Power BI'],['globe','Selenium'],['monitor-play','Playwright']];
 $('track').innerHTML=[...tools,...tools].map(t=>`<span>${I(t[0])}${esc(t[1])}</span>`).join('');
 
 const svc=[['workflow','Workflow automation','n8n pipelines for ETL, scheduling, bulk email, OAuth2 reporting and Google Workspace, with custom nodes and API integrations.',['n8n','Webhooks','REST APIs']],
-['globe','Web scraping at scale','Python and Selenium scrapers for 400+ sites with proxy and user-agent rotation, session handling and CAPTCHA solving.',['Python','Selenium','Proxies']],
+['globe','Web scraping at scale','Python, Selenium and Playwright scrapers for 400+ sites with proxy and user-agent rotation, session handling and CAPTCHA solving.',['Python','Selenium','Playwright','Proxies']],
 ['brain-circuit','LLM data pipelines','OpenAI and DeepSeek for classification, entity matching and deduplication, validated with review and replay cycles.',['OpenAI','DeepSeek','Prompting']],
 ['phone-call','Voice AI agents','Vapi agents for lead follow-up, appointment confirmation and an AI receptionist that routes Freshdesk tickets.',['Vapi','Twilio','3CX SIP']],
 ['filter','CRM and lead automation','GoHighLevel sites, funnels and pipelines with WhatsApp bots, auto-responders and email and SMS follow-ups.',['GoHighLevel','WhatsApp','SMS']],
@@ -364,7 +364,7 @@ grid:()=>{let p='',s=7;for(let r=0;r<5;r++)for(let c=0;c<40;c++){s=s*16807%21474
 dots:()=>{let p='',s=11;for(let i=0;i<70;i++){s=s*16807%2147483647;const x=10+(s%580),y=10+(s%90),d=i%6===0;p+=`<circle cx="${x}" cy="${y}" r="${d?7:4}" fill="${d?'none':'url(#g)'}" stroke="#e0177d" stroke-width="${d?1.5:0}">${d&&!reduce?'<animate attributeName="r" values="7;1;7" dur="2.4s" repeatCount="indefinite"/>':''}</circle>`}return p},
 funnel:()=>{const w=[560,440,320,200,110];let p=w.map((v,i)=>`<rect x="${(600-v)/2}" y="${i*21+4}" width="${v}" height="16" rx="8" fill="url(#g)" opacity="${.3+i*.17}"/>`).join('');if(!reduce)for(let k=0;k<3;k++)p+=`<circle r="5" fill="#111e3e"><animateMotion dur="3s" begin="${k}s" repeatCount="indefinite" path="M90,12 C220,12 230,54 300,54 S360,98 300,100"/></circle>`;return p}};
 const proj=[['headset','AI voice receptionist and follow-up agents','~3,000 calls / month','trending-up','wave',['Inbound calls classified and turned into routed Freshdesk tickets','Outbound agents follow up leads and confirm appointments','Twilio and 3CX SIP routing with transfers and missed-call recovery'],['Vapi','Twilio','3CX','Freshdesk API','n8n']],
-['database-zap','Marketplace scraping and data pipeline','400+ websites','globe','grid',['Selenium scrapers with proxy rotation, sessions and CAPTCHA handling','Clean records and images delivered to Sheets and Drive','Monitoring dashboards catch breakages before production'],['Python','Selenium','Google Cloud','ETL']],
+['database-zap','Marketplace scraping and data pipeline','400+ websites','globe','grid',['Selenium and Playwright scrapers with proxy rotation, sessions and CAPTCHA handling','Clean records and images delivered to Sheets and Drive','Monitoring dashboards catch breakages before production'],['Python','Selenium','Playwright','Google Cloud','ETL']],
 ['scan-search','LLM deduplication and data quality','OpenAI + DeepSeek','brain','dots',['Structured prompts for classification and entity matching','Automated QC: schema checks, type normalisation, anomaly flags','Review and replay cycles to validate model output'],['OpenAI API','DeepSeek','MySQL','Pandas']],
 ['messages-square','Lead automation for client businesses','GoHighLevel + WhatsApp','zap','funnel',['Websites, funnels and pipelines built in GoHighLevel','WhatsApp bots, auto-responders and email and SMS sequences','AI follow-up calls and webhooks into n8n'],['GoHighLevel','WhatsApp','Webhooks','IVR']]];
 $('proj').innerHTML=proj.map((p,i)=>`<article class="proj rv" style="transition-delay:${(i%2)*.1}s"><div class="ptop"><div class="icb" style="margin:0">${I(p[0])}</div><span class="metric">${I(p[3])}${esc(p[2])}</span></div><div class="viz"><svg viewBox="0 0 600 110" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#e0177d"/><stop offset="1" stop-color="#3b68d8"/></linearGradient></defs>${viz[p[4]]()}</svg></div><h3>${esc(p[1])}</h3><ul>${p[5].map(x=>`<li>${I('circle-check')}<span>${esc(x)}</span></li>`).join('')}</ul><div class="tags">${p[6].map(t=>`<span>${esc(t)}</span>`).join('')}</div></article>`).join('');
@@ -378,7 +378,7 @@ $('tl').insertAdjacentHTML('beforeend',jobs.map(j=>`<div class="job rv${j.now?' 
 
 const skl=[['bot','AI and automation',['n8n','GoHighLevel','OpenAI API','DeepSeek','Prompt engineering','AI agents','Vapi','WhatsApp bots','Webhooks']],
 ['code-xml','Programming',['Python','Pandas','NumPy','Selenium','Flask','SQL','JavaScript','HTML/CSS']],
-['database','Data engineering',['Web scraping','ETL pipelines','Data cleaning','Deduplication','QC audits','Feature engineering']],
+['database','Data engineering',['Web scraping','Playwright','ETL pipelines','Data cleaning','Deduplication','QC audits','Feature engineering']],
 ['cloud','Databases and cloud',['MySQL','SQLite','Google Cloud APIs','Sheets & Drive','Cloudflare DNS & R2','WooCommerce API']],
 ['radio-tower','Telephony and integrations',['Twilio','3CX / SIP','IVR routing','Freshdesk API','Telegram & Slack bots','Yardi']],
 ['chart-column','Analytics and business',['Power BI','Advanced Excel','Plotly','Machine learning','Stakeholder management','SEO automation']]];
