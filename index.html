@@ -47,22 +47,13 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:14px max(5vw,16px)}
 .hire{margin-left:12px}
 :focus-visible{outline:3px solid var(--mag);outline-offset:3px}
 /* hero */
-.hero{overflow:hidden;padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(64px,8vw,120px);background:#0b0614;color:#fff;isolation:isolate}
-.vbg{position:absolute;inset:0;z-index:-2;overflow:hidden}
-.vbg video,.vbg img{width:100%;height:100%;object-fit:cover}
-.shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,16,32,.94) 0%,rgba(11,16,32,.78) 48%,rgba(11,16,32,.35) 100%),linear-gradient(0deg,rgba(11,16,32,.6),transparent 40%)}
-.hero .lede{color:#c9d1e8}
-.hero .pill{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(6px)}
-.hero .chips a{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(6px)}
-.hero .chips a:hover{color:#fff;border-color:var(--mag2);background:rgba(224,23,125,.25)}
-.hero .btn:not(.pri){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);color:#fff;backdrop-filter:blur(6px)}
-.hero .btn:not(.pri):hover{border-color:#fff}
-.hero .rot{color:var(--mag2)}.hero .rot::after{background:var(--mag2)}
+.hero{overflow:hidden;padding-top:clamp(40px,6vw,80px)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(17,30,62,.12) 1px,transparent 1px);background-size:26px 26px;mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,transparent 70%);z-index:-1}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(28px,5vw,72px);align-items:center}
 .pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(17,30,62,.5);font-size:14px;font-weight:600;color:var(--navy)}
 .pill b{width:10px;height:10px;border-radius:50%;background:#16a34a;animation:ping 2s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(22,163,74,.6)}70%{box-shadow:0 0 0 10px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
-.hero h1{font-size:clamp(40px,6vw,80px);margin-top:22px;color:#fff}
+.hero h1{font-size:clamp(40px,6vw,80px);margin-top:22px;color:var(--navy)}
 .hero h1 .ln{display:block;overflow:hidden}
 .hero h1 .ln>span{display:inline-block;animation:up .9s cubic-bezier(.2,.8,.2,1) both}
 .hero h1 .ln:nth-child(2)>span{animation-delay:.12s}
@@ -79,7 +70,7 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:14px max(5vw,16px)}
 .portrait{position:relative;justify-self:center;width:min(100%,440px);aspect-ratio:4/5}
 .blob{position:absolute;inset:-8% -10% -6% -8%;background:var(--grad);border-radius:42% 58% 63% 37%/41% 44% 56% 59%;animation:morph 12s ease-in-out infinite;opacity:.95;filter:saturate(1.1)}
 @keyframes morph{0%,100%{border-radius:42% 58% 63% 37%/41% 44% 56% 59%;transform:rotate(0)}33%{border-radius:68% 32% 41% 59%/58% 37% 63% 42%;transform:rotate(8deg)}66%{border-radius:36% 64% 52% 48%/38% 62% 38% 62%;transform:rotate(-6deg)}}
-.frame{position:absolute;inset:0;border-radius:30px;overflow:hidden;border:6px solid rgba(255,255,255,.9);box-shadow:0 40px 70px -30px rgba(17,30,62,.55)}
+.frame{position:absolute;inset:0;border-radius:30px;overflow:hidden;border:6px solid #fff;box-shadow:0 40px 70px -30px rgba(17,30,62,.55)}
 .frame img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
 .portrait:hover .frame img{transform:scale(1.06)}
 .chip{position:absolute;display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--navy);box-shadow:0 18px 40px -18px rgba(17,30,62,.55);animation:float 5s ease-in-out infinite;white-space:nowrap}
@@ -122,10 +113,8 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:14px max(5vw,16px)}
 .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
 .tags span{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--navy);white-space:nowrap;transition:all .4s}
 /* navy bands */
-.dark{background:var(--navy);color:#fff;overflow:hidden;isolation:isolate}
-.dark .vbg{opacity:.55}
-.dark .shade{background:linear-gradient(180deg,rgba(17,30,62,.85),rgba(17,30,62,.7) 50%,rgba(17,30,62,.9))}
-.dark::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(600px 300px at 10% 0%,rgba(224,23,125,.35),transparent 70%),radial-gradient(600px 400px at 100% 100%,rgba(59,104,216,.45),transparent 70%);pointer-events:none}
+.dark{background:var(--navy);color:#fff;overflow:hidden}
+.dark::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 10% 0%,rgba(224,23,125,.35),transparent 70%),radial-gradient(600px 400px at 100% 100%,rgba(59,104,216,.45),transparent 70%);pointer-events:none}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
 .stat{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);border-radius:20px;padding:26px;display:grid;gap:10px;transition:transform .3s,border-color .3s}
 .stat:hover{transform:translateY(-4px);border-color:var(--mag2)}
@@ -245,7 +234,7 @@ footer a:hover{color:#fff}
   <a class="btn pri hire" href="#contact"><svg class="ic" data-lucide="mail"></svg><span>Hire me</span></a>
 </div></nav>
 
-<header class="band hero" id="top"><div class="vbg" aria-hidden="true"><video class="bgv" autoplay muted loop playsinline preload="auto" poster="hero.jpg"><source src="hero.mp4" type="video/mp4"></video></div><div class="shade"></div><div class="wrap hgrid">
+<header class="band hero" id="top"><div class="wrap hgrid">
   <div>
     <span class="pill"><b></b>Open to permanent roles · India and abroad</span>
     <h1><span class="ln"><span>Automation that turns</span></span><span class="ln"><span>busywork into <span class="gt">systems</span></span></span></h1>
@@ -280,7 +269,7 @@ footer a:hover{color:#fff}
   <div class="grid3" id="svc"></div>
 </div></section>
 
-<section class="band dark"><div class="vbg" aria-hidden="true"><video class="bgv" autoplay muted loop playsinline preload="metadata" poster="band.jpg"><source src="band.mp4" type="video/mp4"></video></div><div class="shade"></div><div class="wrap">
+<section class="band dark"><div class="wrap">
   <div class="stats" id="stats"></div>
   <div class="flowbox rv"><div class="fig" role="img" aria-label="Animated pipeline from data sources through scrapers, n8n and LLMs to Google Sheets, voice calls, WhatsApp and Freshdesk"><svg id="flow"></svg></div></div>
 </div></section>
@@ -417,9 +406,6 @@ const drawFlow=()=>{const W=fs.clientWidth,H=fs.clientHeight,nar=W<640;
 const roFlow=new ResizeObserver(drawFlow);roFlow.observe(fs);
 
 if(window.lucide)lucide.createIcons();
-
-/* background videos */
-{const vids=[...document.querySelectorAll('video.bgv')];if(reduce){for(const v of vids){v.removeAttribute('autoplay');v.pause()}}else{const vo=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.play().catch(()=>{})}else e.target.pause()}});for(const v of vids)vo.observe(v)}}
 
 /* rotating words */
 const words=['n8n workflows','Python scrapers','LLM data pipelines','Vapi voice agents','GoHighLevel automations','WhatsApp bots'];
