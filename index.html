@@ -17,8 +17,8 @@
    LAYOUT laptop: copy left, portrait right; phone: title, portrait, buttons stacked */
 :root{color-scheme:light;--bg:#ffffff;--soft:#f6f7fb;--ink:#0b1020;--mute:#5a6275;--line:#e7e9f0;--navy:#111e3e;--navy2:#0b1530;--mag:#e0177d;--mag2:#ff4fa3;--blue:#3b68d8;--grad:linear-gradient(120deg,#e0177d,#9b3bd8 50%,#3b68d8)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Mona Sans",Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;padding-top:70px;background:var(--bg);color:var(--ink);font:16px/1.6 "Mona Sans",Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 h1,h2,h3{letter-spacing:-.025em;line-height:1.06;margin:0;text-wrap:balance;font-weight:800}
@@ -27,10 +27,11 @@ h1,h2,h3{letter-spacing:-.025em;line-height:1.06;margin:0;text-wrap:balance;font
 .ic{width:22px;height:22px;stroke-width:1.9;flex:none}
 .gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 #prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:40}
+@media(max-width:600px){body{padding-top:64px}nav .wrap{padding-block:10px}}
 #glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(224,23,125,.10),transparent 65%);transform:translate(-50%,-50%);left:-500px;top:-500px}
 main,header,section,footer,nav{position:relative;z-index:1}
 /* nav */
-nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+nav{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
 nav.solid{border-color:var(--line);box-shadow:0 8px 30px -20px rgba(17,30,62,.5)}
 nav .wrap{display:flex;align-items:center;gap:18px;padding:14px max(5vw,16px)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
@@ -151,6 +152,10 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:14px max(5vw,16px)}
 .when .ic{width:15px;height:15px}
 .job h3{font-size:22px;margin-top:6px;color:var(--navy)}
 .org{font-weight:700;margin-top:6px}
+.clogo{display:flex;align-items:center;justify-content:center;height:64px;width:190px;max-width:100%;border-radius:14px;border:1px solid var(--line);background:#fff;padding:10px 14px;margin-bottom:14px}
+.clogo img{max-height:44px;max-width:100%;width:auto;object-fit:contain}
+.clogo.dk{background:var(--navy);border-color:var(--navy)}
+.clogo.tx{font-weight:800;font-size:20px;color:var(--navy);letter-spacing:-.02em}
 .where{color:var(--mute);font-size:14px}
 .steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .steps span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(59,104,216,.08);color:var(--blue)}
@@ -364,11 +369,12 @@ const proj=[['headset','AI voice receptionist and follow-up agents','~3,000 call
 ['messages-square','Lead automation for client businesses','GoHighLevel + WhatsApp','zap','funnel',['Websites, funnels and pipelines built in GoHighLevel','WhatsApp bots, auto-responders and email and SMS sequences','AI follow-up calls and webhooks into n8n'],['GoHighLevel','WhatsApp','Webhooks','IVR']]];
 $('proj').innerHTML=proj.map((p,i)=>`<article class="proj rv" style="transition-delay:${(i%2)*.1}s"><div class="ptop"><div class="icb" style="margin:0">${I(p[0])}</div><span class="metric">${I(p[3])}${esc(p[2])}</span></div><div class="viz"><svg viewBox="0 0 600 110" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#e0177d"/><stop offset="1" stop-color="#3b68d8"/></linearGradient></defs>${viz[p[4]]()}</svg></div><h3>${esc(p[1])}</h3><ul>${p[5].map(x=>`<li>${I('circle-check')}<span>${esc(x)}</span></li>`).join('')}</ul><div class="tags">${p[6].map(t=>`<span>${esc(t)}</span>`).join('')}</div></article>`).join('');
 
-const jobs=[{now:1,ic:'zap',when:'Feb 2025 – Present',role:'Data Operations & Workflow Automation Lead',org:'Web Logix (ABN 92 009 784 881)',where:'Melbourne, Australia · Remote',steps:['Python Engineer · Feb 2025','Workflow Automation Engineer · Jul 2025','Lead · Mar 2026'],pts:['Own scope, timelines and delivery for scraper pipelines, marketplace websites and client automation systems.','Shipped ~30 n8n workflows and integrated OpenAI and DeepSeek LLMs for classification and deduplication.','Built Vapi voice agents (~3,000 calls a month), GoHighLevel funnels, IVR and call routing over Twilio and 3CX.','Automated Cloudflare, SEO and social posting; coordinate developers, QA, SEO and business teams.']},
-{ic:'building-2',when:'Jun 2024 – Feb 2025',role:'Senior Analyst',org:'AlphaGobi LLP',where:'Erode · Remote',pts:['Founding member and startup strategist focused on client growth.','Lead Analyst – Operations for a US property manager: delinquency, HAP payments, receivables, reporting and evictions.','Ran ILS marketing, listings, lead management and Freshdesk support.']},
-{ic:'sprout',when:'Mar 2023 – May 2024',role:'Data Analyst',org:'Farm2Palm Pvt Ltd',where:'Erode · Remote',pts:['Core team member at an agro startup: planning, automation apps and IoT integration.','Built Python scraping tools for market insights and managed databases.','Led market research and digital strategy; optimised field operations.']},
-{ic:'book-open',when:'Jul 2022 – Feb 2023',role:'Data Analyst – Trainee',org:'Farm2Palm Pvt Ltd',where:'Erode · Remote',pts:['Applied AHP, A3, 5 Whys and other decision methods to agricultural projects.','Supported risk assessment, market research, budgeting and competitive analysis.']}];
-$('tl').insertAdjacentHTML('beforeend',jobs.map(j=>`<div class="job rv${j.now?' now':''}"><span class="dot">${I(j.ic)}</span><div><span class="when">${I('calendar')}${esc(j.when)}</span><h3>${esc(j.role)}</h3><div class="org">${esc(j.org)}</div><div class="where">${esc(j.where)}</div></div><div>${j.steps?`<div class="steps">${j.steps.map(s=>`<span>${I('trending-up')}${esc(s)}</span>`).join('')}</div>`:''}<ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div></div>`).join(''));
+const ALPHA='logo-alphagobi.png';
+const jobs=[{now:1,ic:'zap',when:'Feb 2025 – Present',role:'Data Operations & Workflow Automation Lead',logo:['logo-weblogix.png','dk','Web Logix'],org:'Web Logix (ABN 92 009 784 881)',where:'Melbourne, Australia · Remote',steps:['Python Engineer · Feb 2025','Workflow Automation Engineer · Jul 2025','Lead · Mar 2026'],pts:['Own scope, timelines and delivery for scraper pipelines, marketplace websites and client automation systems.','Shipped ~30 n8n workflows and integrated OpenAI and DeepSeek LLMs for classification and deduplication.','Built Vapi voice agents (~3,000 calls a month), GoHighLevel funnels, IVR and call routing over Twilio and 3CX.','Automated Cloudflare, SEO and social posting; coordinate developers, QA, SEO and business teams.']},
+{ic:'building-2',when:'Jun 2024 – Feb 2025',role:'Senior Analyst',logo:[ALPHA,'','AlphaGobi'],org:'AlphaGobi LLP',where:'Erode · Remote',pts:['Founding member and startup strategist focused on client growth.','Lead Analyst – Operations for a US property manager: delinquency, HAP payments, receivables, reporting and evictions.','Ran ILS marketing, listings, lead management and Freshdesk support.']},
+{ic:'sprout',when:'Mar 2023 – May 2024',role:'Data Analyst',logo:['logo-f2p.png','','Farm2Palm'],org:'Farm2Palm Pvt Ltd',where:'Erode · Remote',pts:['Core team member at an agro startup: planning, automation apps and IoT integration.','Built Python scraping tools for market insights and managed databases.','Led market research and digital strategy; optimised field operations.']},
+{ic:'book-open',when:'Jul 2022 – Feb 2023',role:'Data Analyst – Trainee',logo:['logo-f2p.png','','Farm2Palm'],org:'Farm2Palm Pvt Ltd',where:'Erode · Remote',pts:['Applied AHP, A3, 5 Whys and other decision methods to agricultural projects.','Supported risk assessment, market research, budgeting and competitive analysis.']}];
+$('tl').insertAdjacentHTML('beforeend',jobs.map(j=>`<div class="job rv${j.now?' now':''}"><span class="dot">${I(j.ic)}</span><div><div class="clogo ${j.logo[1]}"><img src="${j.logo[0]}" alt="${esc(j.logo[2])} logo" loading="lazy" onerror="this.parentNode.classList.add('tx');this.parentNode.textContent=this.alt.replace(' logo','')"></div><span class="when">${I('calendar')}${esc(j.when)}</span><h3>${esc(j.role)}</h3><div class="org">${esc(j.org)}</div><div class="where">${esc(j.where)}</div></div><div>${j.steps?`<div class="steps">${j.steps.map(s=>`<span>${I('trending-up')}${esc(s)}</span>`).join('')}</div>`:''}<ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div></div>`).join(''));
 
 const skl=[['bot','AI and automation',['n8n','GoHighLevel','OpenAI API','DeepSeek','Prompt engineering','AI agents','Vapi','WhatsApp bots','Webhooks']],
 ['code-xml','Programming',['Python','Pandas','NumPy','Selenium','Flask','SQL','JavaScript','HTML/CSS']],
