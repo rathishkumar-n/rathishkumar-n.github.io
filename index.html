@@ -146,7 +146,7 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:14px max(5vw,16px)}
   <header class="band hero"><div class="wrap hgrid">
     <div class="hl">
       <p class="tiny">PORTFOLIO — DATA · OPERATIONS · AUTOMATION</p>
-      <h1><span class="ln"><span>Data.</span></span><span class="ln"><span>Operations.</span></span><span class="ln"><span class="sand">In motion.</span></span></h1>
+      <h1><span class="ln"><span>Operations and Data</span></span><span class="ln"><span class="sand">Streamlined, automated and delivered.</span></span></h1>
       <div class="rot" id="rot" aria-live="polite">Data analysis</div>
       <p class="lede">Rathishkumar N. Data Operations &amp; Workflow Automation Lead with about 4 years in data analysis, business operations and delivery planning for teams in Australia, the US and India.</p>
       <div class="cta">
@@ -446,6 +446,9 @@ img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 .portrait img{pointer-events:none}
 @media print{.portrait,.frame{display:none!important}}
 .shield .portrait{visibility:hidden}
+.hero h1{font-size:clamp(34px,4.4vw,66px);line-height:1.1}
+@media(max-width:700px){body{padding-top:112px}section.page,.page{scroll-margin-top:112px}.hero{padding-top:28px}}
+
 
 .hero h1{font-family:"Mona Sans","Segoe UI",system-ui,sans-serif;font-weight:500;text-transform:none;letter-spacing:-.02em;line-height:1.04;font-size:clamp(40px,5.6vw,84px)}
 .hero h1 .sand{color:#d4ff24}
@@ -576,6 +579,9 @@ const hide=()=>{document.documentElement.classList.add('shield');try{navigator.c
 document.addEventListener('keyup',e=>{if(e.key==='PrintScreen')hide()});
 document.addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&(k==='s'||k==='p'))stop(e);if(e.metaKey&&e.shiftKey&&['3','4','5'].includes(k))hide()});
 })();
+</script>
+<script>
+(()=>{const n=document.querySelector('nav');if(!n)return;const f=()=>{document.body.style.paddingTop=n.offsetHeight+'px'};f();addEventListener('resize',f);addEventListener('load',f);if(window.ResizeObserver)new ResizeObserver(f).observe(n)})();
 </script>
 </body>
 </html>
